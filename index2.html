@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhijeet Maurya | Real Estate Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .robot-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { bottom: -100px; opacity: 0; }
+            50% { opacity: 1; }
+            100% { bottom: 100vh; opacity: 0; }
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideUp 0.8s ease backwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Tetris Game */
+        .game-section {
+            padding: 80px 50px;
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .game-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .tetris-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #tetris {
+            border: 3px solid #667eea;
+            background: #000;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .game-button {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .game-button:hover {
+            transform: scale(1.05);
+        }
+
+        .score-display {
+            font-size: 1.5rem;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.5rem; }
+            nav { padding: 20px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="robot-logo">🤖</div>
+            <span>Abhijeet Maurya</span>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#game">Game</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles"></div>
+        <div class="hero-content">
+            <h1>ABHIJEET MAURYA</h1>
+            <h2>Your Trusted Real Estate Professional</h2>
+            <p style="font-size: 1.2rem; color: #aaa; margin-bottom: 30px;">
+                Luxury Properties | Investment Opportunities | Dream Homes
+            </p>
+            <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                Get In Touch
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>Premium Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>Commercial Properties</h3>
+                <p>Prime commercial real estate solutions for businesses looking to expand and grow.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏡</div>
+                <h3>Residential Luxury</h3>
+                <p>Exclusive residential properties tailored to your lifestyle and preferences.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💼</div>
+                <h3>Investment Consulting</h3>
+                <p>Expert guidance on real estate investments with maximum ROI potential.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <p>Properties Sold</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <p>Success Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Let's Connect</h2>
+        <p>Ready to find your dream property or discuss investment opportunities?</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span style="font-size: 2rem;">📧</span>
+                <span>abhijeet.realestate@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 2rem;">📱</span>
+                <span>+91 XXXXX-XXXXX</span>
+            </div>
+            <div class="contact-item">
+                <span style="font-size: 2rem;">📍</span>
+                <span>Uttar Pradesh, India</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tetris Game Section -->
+    <section id="game" class="game-section">
+        <h2>Take a Break - Play Tetris!</h2>
+        <div class="tetris-container">
+            <canvas id="tetris" width="240" height="400"></canvas>
+            <div class="game-controls">
+                <button class="game-button" onclick="startGame()">Start</button>
+                <button class="game-button" onclick="pauseGame()">Pause</button>
+                <button class="game-button" onclick="resetGame()">Reset</button>
+            </div>
+            <div class="score-display">Score: <span id="score">0</span></div>
+            <p style="color: #aaa; margin-top: 10px;">Use Arrow Keys: ← → to move, ↓ to drop, ↑ to rotate</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Abhijeet Maurya - Real Estate Professional. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Particle Animation
+        function createParticles() {
+            const container = document.querySelector('.particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Tetris Game
+        const canvas = document.getElementById('tetris');
+        const ctx = canvas.getContext('2d');
+        const ROWS = 20;
+        const COLS = 12;
+        const BLOCK_SIZE = 20;
+        
+        let board = Array(ROWS).fill().map(() => Array(COLS).fill(0));
+        let score = 0;
+        let gameActive = false;
+        let gamePaused = false;
+        let currentPiece = null;
+        let gameLoop = null;
+
+        const SHAPES = [
+            [[1,1,1,1]], // I
+            [[1,1],[1,1]], // O
+            [[1,1,1],[0,1,0]], // T
+            [[1,1,1],[1,0,0]], // L
+            [[1,1,1],[0,0,1]], // J
+            [[1,1,0],[0,1,1]], // S
+            [[0,1,1],[1,1,0]]  // Z
+        ];
+
+        const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
+
+        class Piece {
+            constructor() {
+                this.shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                this.x = Math.floor(COLS / 2) - Math.floor(this.shape[0].length / 2);
+                this.y = 0;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                for (let row = 0; row < this.shape.length; row++) {
+                    for (let col = 0; col < this.shape[row].length; col++) {
+                        if (this.shape[row][col]) {
+                            ctx.fillRect((this.x + col) * BLOCK_SIZE, (this.y + row) * BLOCK_SIZE, BLOCK_SIZE - 1, BLOCK_SIZE - 1);
+                        }
+                    }
+                }
+            }
+
+            moveDown() {
+                this.y++;
+                if (this.collides()) {
+                    this.y--;
+                    this.lock();
+                    return false;
+                }
+                return true;
+            }
+
+            moveLeft() {
+                this.x--;
+                if (this.collides()) this.x++;
+            }
+
+            moveRight() {
+                this.x++;
+                if (this.collides()) this.x--;
+            }
+
+            rotate() {
+                const rotated = this.shape[0].map((_, i) => this.shape.map(row => row[i]).reverse());
+                const prevShape = this.shape;
+                this.shape = rotated;
+                if (this.collides()) this.shape = prevShape;
+            }
+
+            collides() {
+                for (let row = 0; row < this.shape.length; row++) {
+                    for (let col = 0; col < this.shape[row].length; col++) {
+                        if (this.shape[row][col]) {
+                            const newX = this.x + col;
+                            const newY = this.y + row;
+                            if (newX < 0 || newX >= COLS || newY >= ROWS || (newY >= 0 && board[newY][newX])) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            lock() {
+                for (let row = 0; row < this.shape.length; row++) {
+                    for (let col = 0; col < this.shape[row].length; col++) {
+                        if (this.shape[row][col]) {
+                            if (this.y + row < 0) {
+                                gameActive = false;
+                                alert('Game Over! Final Score: ' + score);
+                                return;
+                            }
+                            board[this.y + row][this.x + col] = this.color;
+                        }
+                    }
+                }
+                clearLines();
+                currentPiece = new Piece();
+            }
+        }
+
+        function clearLines() {
+            let linesCleared = 0;
+            for (let row = ROWS - 1; row >= 0; row--) {
+                if (board[row].every(cell => cell !== 0)) {
+                    board.splice(row, 1);
+                    board.unshift(Array(COLS).fill(0));
+                    linesCleared++;
+                    row++;
+                }
+            }
+            if (linesCleared > 0) {
+                score += linesCleared * 100;
+                document.getElementById('score').textContent = score;
+            }
+        }
+
+        function drawBoard() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            for (let row = 0; row < ROWS; row++) {
+                for (let col = 0; col < COLS; col++) {
+                    if (board[row][col]) {
+                        ctx.fillStyle = board[row][col];
+                        ctx.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE - 1, BLOCK_SIZE - 1);
+                    }
+                }
+            }
+
+            if (currentPiece) currentPiece.draw();
+        }
+
+        function gameStep() {
+            if (!gameActive || gamePaused) return;
+            if (currentPiece && !currentPiece.moveDown()) {
+                currentPiece = new Piece();
+            }
+            drawBoard();
+        }
+
+        function startGame() {
+            if (!gameActive) {
+                gameActive = true;
+                gamePaused = false;
+                currentPiece = new Piece();
+                gameLoop = setInterval(gameStep, 500);
+            }
+        }
+
+        function pauseGame() {
+            gamePaused = !gamePaused;
+        }
+
+        function resetGame() {
+            clearInterval(gameLoop);
+            board = Array(ROWS).fill().map(() => Array(COLS).fill(0));
+            score = 0;
+            document.getElementById('score').textContent = score;
+            gameActive = false;
+            gamePaused = false;
+            currentPiece = null;
+            drawBoard();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!gameActive || gamePaused || !currentPiece) return;
+            
+            switch(e.key) {
+                case 'ArrowLeft': currentPiece.moveLeft(); break;
+                case 'ArrowRight': currentPiece.moveRight(); break;
+                case 'ArrowDown': currentPiece.moveDown(); break;
+                case 'ArrowUp': currentPiece.rotate(); break;
+            }
+            drawBoard();
+        });
+
+        drawBoard();
+    </script>
+</body>
+</html>
