@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhijeet Maurya - Real Estate Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 50px;
+      background-color: #2a2a2a;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+    }
+
+    header img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    section {
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .bio {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .intro-text {
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .robotic-image {
+      animation: bounce 2s infinite;
+    }
+
+    .tetris-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Minimal Tetris Game Style */
+    #gameCanvas {
+      border: 2px solid #333;
+      background-color: #000;
+      width: 200px;
+      height: 400px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="robotic-logo.jpg" alt="Abhijeet Maurya Logo" />
+    <h1>Abhijeet Maurya</h1>
+  </header>
+
+  <section>
+    <div class="intro-text">
+      <h2>Your Real Estate Professional</h2>
+      <p class="bio">
+        Hello, I'm Abhijeet Maurya, a dedicated professional with years of experience in the Real Estate industry. I help individuals and businesses make informed decisions about property investments. Whether you're buying your dream home or investing in high-value real estate, I'm here to guide you every step of the way.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tetris Game -->
+  <section class="tetris-container">
+    <div id="gameContainer">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+  </section>
+
+  <script>
+    // Minimalist Tetris Game Script
+    var canvas = document.getElementById("gameCanvas");
+    var ctx = canvas.getContext("2d");
+    var rows = 20, cols = 10, blockSize = 20;
+    canvas.width = cols * blockSize;
+    canvas.height = rows * blockSize;
+
+    var tetrisGame = {
+      board: Array.from({ length: rows }, () => Array(cols).fill(0)),
+      currentPiece: { shape: [[1, 1, 1], [0, 1, 0]], x: 3, y: 0 },
+      gameOver: false,
+
+      drawBoard: function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        this.board.forEach((row, y) => {
+          row.forEach((cell, x) => {
+            if (cell) {
+              ctx.fillStyle = "blue";
+              ctx.fillRect(x * blockSize, y * blockSize, blockSize, blockSize);
+            }
+          });
+        });
+      },
+
+      drawPiece: function () {
+        this.currentPiece.shape.forEach((row, y) => {
+          row.forEach((cell, x) => {
+            if (cell) {
+              ctx.fillStyle = "red";
+              ctx.fillRect((this.currentPiece.x + x) * blockSize, (this.currentPiece.y + y) * blockSize, blockSize, blockSize);
+            }
+          });
+        });
+      },
+
+      moveDown: function () {
+        if (!this.gameOver) {
+          this.currentPiece.y++;
+          if (this.collision()) {
+            this.currentPiece.y--;
+            this.mergePiece();
+            this.clearRows();
+            this.resetPiece();
+            if (this.collision()) {
+              this.gameOver = true;
+              alert("Game Over!");
+            }
+          }
+          this.drawBoard();
+          this.drawPiece();
+        }
+      },
+
+      collision: function () {
+        return this.currentPiece.shape.some((row, y) => {
+          return row.some((cell, x) => {
+            if (cell && (this.currentPiece.y + y >= rows || this.board[this.currentPiece.y + y][this.currentPiece.x + x])) {
+              return true;
+            }
+            return false;
+          });
+        });
+      },
+
+      mergePiece: function () {
+        this.currentPiece.shape.forEach((row, y) => {
+          row.forEach((cell, x) => {
+            if (cell) {
+              this.board[this.currentPiece.y + y][this.currentPiece.x + x] = 1;
+            }
+          });
+        });
+      },
+
+      clearRows: function () {
+        for (var row = rows - 1; row >= 0; row--) {
+          if (this.board[row].every(cell => cell)) {
+            this.board.splice(row, 1);
+            this.board.unshift(Array(cols).fill(0));
+          }
+        }
+      },
+
+      resetPiece: function () {
+        this.currentPiece = { shape: [[1, 1, 1], [0, 1, 0]], x: 3, y: 0 };
+      }
+    };
+
+    setInterval(function () {
+      tetrisGame.moveDown();
+    }, 500);
+  </script>
+
+</body>
+
+</html>
