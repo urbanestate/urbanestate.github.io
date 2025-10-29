@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhijeet Maurya | Real Estate Professional</title>
+    <title>Abhijeet Maurya | Dream Home Builder</title>
     <style>
         * {
             margin: 0;
@@ -13,104 +13,95 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
             color: #fff;
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            width: 100%;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            animation: slideDown 0.8s ease;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .robot-logo {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        nav ul {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #667eea;
-        }
-
-        /* Hero Section */
-        .hero {
+            overflow: hidden;
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 350px 600px 350px;
+            gap: 40px;
+            align-items: center;
+            max-width: 1400px;
+            padding: 20px;
+        }
+
+        /* Left Section - Profile */
+        .profile {
             text-align: center;
-            position: relative;
-            overflow: hidden;
+            animation: slideInLeft 1s ease;
         }
 
-        .particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: rise 15s infinite ease-in;
+        .robot-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
         }
 
-        @keyframes rise {
-            0% { bottom: -100px; opacity: 0; }
-            50% { opacity: 1; }
-            100% { bottom: 100vh; opacity: 0; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
         }
 
-        .hero-content {
-            z-index: 1;
+        .profile h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile h2 {
+            font-size: 1.3rem;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+        }
+
+        .profile p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #e0e7ff;
+            margin-bottom: 15px;
+        }
+
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.2);
+        }
+
+        /* Center Section - Game */
+        .game-section {
+            text-align: center;
             animation: fadeInUp 1s ease;
         }
 
@@ -119,409 +110,313 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .hero h1 {
-            font-size: 4rem;
+        .game-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+        }
+
+        .game-subtitle {
+            color: #c4b5fd;
             margin-bottom: 20px;
-            background: linear-gradient(to right, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: glow 2s ease-in-out infinite;
         }
 
-        @keyframes glow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.3); }
+        #gameCanvas {
+            border: 4px solid #a78bfa;
+            background: linear-gradient(180deg, #87ceeb 0%, #87ceeb 60%, #8b7355 60%, #654321 100%);
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(167, 139, 250, 0.6);
+            display: block;
+            margin: 0 auto;
         }
 
-        .hero h2 {
-            font-size: 2rem;
-            color: #ccc;
-            margin-bottom: 30px;
-            animation: fadeInUp 1s ease 0.3s backwards;
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
         }
 
-        .cta-button {
-            padding: 15px 40px;
+        .game-button {
+            padding: 12px 30px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border: none;
-            border-radius: 50px;
+            border-radius: 25px;
             color: #fff;
-            font-size: 18px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            animation: fadeInUp 1s ease 0.6s backwards;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
-        .cta-button:hover {
+        .game-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
         }
 
-        /* Services Section */
-        .services {
-            padding: 100px 50px;
-            text-align: center;
+        .game-button:active {
+            transform: translateY(0);
         }
 
-        .services h2 {
-            font-size: 3rem;
-            margin-bottom: 60px;
-            animation: fadeIn 1s ease;
+        /* Right Section - Info */
+        .info {
+            animation: slideInRight 1s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .service-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 40px;
-            border-radius: 20px;
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            animation: slideUp 0.8s ease backwards;
-        }
-
-        .service-card:nth-child(1) { animation-delay: 0.1s; }
-        .service-card:nth-child(2) { animation-delay: 0.2s; }
-        .service-card:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
-        }
-
-        .service-icon {
-            font-size: 3rem;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             margin-bottom: 20px;
         }
 
-        .service-card h3 {
+        .info-card h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
+            color: #a78bfa;
         }
 
-        /* Stats Section */
-        .stats {
-            padding: 80px 50px;
-            background: rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .stat-item {
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .stat-number {
+        .score-display {
             font-size: 3rem;
             font-weight: bold;
             background: linear-gradient(to right, #667eea, #764ba2);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin: 10px 0;
         }
 
-        /* Contact Section */
-        .contact {
-            padding: 100px 50px;
-            text-align: center;
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .contact h2 {
-            font-size: 3rem;
-            margin-bottom: 20px;
+        .instructions h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #a78bfa;
         }
 
-        .contact p {
-            font-size: 1.2rem;
-            color: #ccc;
-            margin-bottom: 40px;
+        .instructions p {
+            margin: 8px 0;
+            color: #e0e7ff;
+            font-size: 0.95rem;
         }
 
-        .contact-info {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            flex-wrap: wrap;
-            margin-top: 40px;
+        .key {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 3px;
         }
 
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.1rem;
-            animation: fadeIn 1s ease;
-        }
-
-        /* Tetris Game */
-        .game-section {
-            padding: 80px 50px;
-            background: rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .game-section h2 {
-            font-size: 2rem;
-            margin-bottom: 30px;
-        }
-
-        .tetris-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        #tetris {
-            border: 3px solid #667eea;
-            background: #000;
-            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
-        }
-
-        .game-controls {
-            display: flex;
-            gap: 15px;
-        }
-
-        .game-button {
-            padding: 10px 25px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border: none;
-            border-radius: 25px;
-            color: #fff;
-            font-size: 14px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-
-        .game-button:hover {
-            transform: scale(1.05);
-        }
-
-        .score-display {
-            font-size: 1.5rem;
-            margin-top: 15px;
-        }
-
-        /* Footer */
-        footer {
-            padding: 30px;
-            text-align: center;
-            background: rgba(0, 0, 0, 0.5);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero h2 { font-size: 1.5rem; }
-            nav { padding: 20px; }
-            nav ul { display: none; }
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">
+    <div class="container">
+        <!-- Left Section -->
+        <div class="profile">
             <div class="robot-logo">🤖</div>
-            <span>Abhijeet Maurya</span>
-        </div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#game">Game</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="particles"></div>
-        <div class="hero-content">
-            <h1>ABHIJEET MAURYA</h1>
-            <h2>Your Trusted Real Estate Professional</h2>
-            <p style="font-size: 1.2rem; color: #aaa; margin-bottom: 30px;">
-                Luxury Properties | Investment Opportunities | Dream Homes
-            </p>
-            <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
-                Get In Touch
-            </button>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <h2>Premium Services</h2>
-        <div class="service-grid">
-            <div class="service-card">
-                <div class="service-icon">🏢</div>
-                <h3>Commercial Properties</h3>
-                <p>Prime commercial real estate solutions for businesses looking to expand and grow.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🏡</div>
-                <h3>Residential Luxury</h3>
-                <p>Exclusive residential properties tailored to your lifestyle and preferences.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">💼</div>
-                <h3>Investment Consulting</h3>
-                <p>Expert guidance on real estate investments with maximum ROI potential.</p>
+            <h1>Abhijeet Maurya</h1>
+            <h2>Real Estate Professional</h2>
+            <p>Building dreams, one property at a time. Specializing in luxury estates and investment opportunities.</p>
+            <p>🏆 Your trusted partner in finding the perfect home or commercial space.</p>
+            <div class="contact-icons">
+                <div class="contact-icon">📧</div>
+                <div class="contact-icon">📱</div>
+                <div class="contact-icon">🏢</div>
             </div>
         </div>
-    </section>
 
-    <!-- Stats Section -->
-    <section class="stats">
-        <div class="stats-grid">
-            <div class="stat-item">
-                <div class="stat-number">500+</div>
-                <p>Properties Sold</p>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">1000+</div>
-                <p>Happy Clients</p>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">15+</div>
-                <p>Years Experience</p>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number">98%</div>
-                <p>Success Rate</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <h2>Let's Connect</h2>
-        <p>Ready to find your dream property or discuss investment opportunities?</p>
-        <div class="contact-info">
-            <div class="contact-item">
-                <span style="font-size: 2rem;">📧</span>
-                <span>abhijeet.realestate@gmail.com</span>
-            </div>
-            <div class="contact-item">
-                <span style="font-size: 2rem;">📱</span>
-                <span>+91 XXXXX-XXXXX</span>
-            </div>
-            <div class="contact-item">
-                <span style="font-size: 2rem;">📍</span>
-                <span>Uttar Pradesh, India</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tetris Game Section -->
-    <section id="game" class="game-section">
-        <h2>Take a Break - Play Tetris!</h2>
-        <div class="tetris-container">
-            <canvas id="tetris" width="240" height="400"></canvas>
+        <!-- Center Section - Game -->
+        <div class="game-section">
+            <h2 class="game-title">🏗️ Dream Home Builder</h2>
+            <p class="game-subtitle">Stack building blocks to create your perfect home!</p>
+            <canvas id="gameCanvas" width="480" height="640"></canvas>
             <div class="game-controls">
-                <button class="game-button" onclick="startGame()">Start</button>
-                <button class="game-button" onclick="pauseGame()">Pause</button>
-                <button class="game-button" onclick="resetGame()">Reset</button>
+                <button class="game-button" onclick="startGame()">▶️ Start</button>
+                <button class="game-button" onclick="pauseGame()">⏸️ Pause</button>
+                <button class="game-button" onclick="resetGame()">🔄 Reset</button>
             </div>
-            <div class="score-display">Score: <span id="score">0</span></div>
-            <p style="color: #aaa; margin-top: 10px;">Use Arrow Keys: ← → to move, ↓ to drop, ↑ to rotate</p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Abhijeet Maurya - Real Estate Professional. All Rights Reserved.</p>
-    </footer>
+        <!-- Right Section -->
+        <div class="info">
+            <div class="info-card">
+                <h3>🎯 Your Score</h3>
+                <div class="score-display" id="score">0</div>
+                <p style="color: #c4b5fd;">Floors Built: <span id="floors">0</span></p>
+            </div>
+
+            <div class="instructions">
+                <h3>🎮 How to Play</h3>
+                <p><span class="key">←</span> <span class="key">→</span> Move block</p>
+                <p><span class="key">↓</span> Drop faster</p>
+                <p><span class="key">↑</span> Rotate block</p>
+                <p><span class="key">SPACE</span> Instant drop</p>
+                <p style="margin-top: 15px; color: #fbbf24;">🏠 Stack blocks to build floors. Complete rows for bonus points!</p>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // Particle Animation
-        function createParticles() {
-            const container = document.querySelector('.particles');
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.width = Math.random() * 5 + 2 + 'px';
-                particle.style.height = particle.style.width;
-                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
-                particle.style.animationDelay = Math.random() * 5 + 's';
-                container.appendChild(particle);
-            }
-        }
-        createParticles();
-
-        // Tetris Game
-        const canvas = document.getElementById('tetris');
+        const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
-        const ROWS = 20;
-        const COLS = 12;
-        const BLOCK_SIZE = 20;
         
-        let board = Array(ROWS).fill().map(() => Array(COLS).fill(0));
+        const ROWS = 16;
+        const COLS = 12;
+        const BLOCK_SIZE = 40;
+        const GROUND_HEIGHT = 4;
+        
+        let board = Array(ROWS).fill().map(() => Array(COLS).fill(null));
         let score = 0;
+        let floors = 0;
         let gameActive = false;
         let gamePaused = false;
         let currentPiece = null;
         let gameLoop = null;
+        let dropInterval = 600;
 
+        // Building block shapes (house components)
         const SHAPES = [
-            [[1,1,1,1]], // I
-            [[1,1],[1,1]], // O
-            [[1,1,1],[0,1,0]], // T
-            [[1,1,1],[1,0,0]], // L
-            [[1,1,1],[0,0,1]], // J
-            [[1,1,0],[0,1,1]], // S
-            [[0,1,1],[1,1,0]]  // Z
+            [[1,1,1,1]], // Wall beam
+            [[1,1],[1,1]], // Window block
+            [[1,1,1],[0,1,0]], // Door frame
+            [[1,1,1],[1,0,0]], // Corner
+            [[1,1,1],[0,0,1]], // Corner reversed
+            [[1,1,0],[0,1,1]], // Stairs
+            [[0,1,1],[1,1,0]]  // Roof piece
         ];
 
-        const COLORS = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
+        // Building materials with realistic colors and patterns
+        const MATERIALS = [
+            { name: 'Brick Wall', color: '#c94c4c', pattern: 'brick' },
+            { name: 'Window', color: '#4dd0e1', pattern: 'window' },
+            { name: 'Door', color: '#8d6e63', pattern: 'door' },
+            { name: 'Concrete', color: '#9e9e9e', pattern: 'concrete' },
+            { name: 'Wood Panel', color: '#a1887f', pattern: 'wood' },
+            { name: 'Stone', color: '#78909c', pattern: 'stone' },
+            { name: 'Roof Tile', color: '#d84315', pattern: 'roof' }
+        ];
 
-        class Piece {
+        class BuildingBlock {
             constructor() {
                 this.shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+                this.material = MATERIALS[Math.floor(Math.random() * MATERIALS.length)];
                 this.x = Math.floor(COLS / 2) - Math.floor(this.shape[0].length / 2);
                 this.y = 0;
             }
 
             draw() {
-                ctx.fillStyle = this.color;
                 for (let row = 0; row < this.shape.length; row++) {
                     for (let col = 0; col < this.shape[row].length; col++) {
                         if (this.shape[row][col]) {
-                            ctx.fillRect((this.x + col) * BLOCK_SIZE, (this.y + row) * BLOCK_SIZE, BLOCK_SIZE - 1, BLOCK_SIZE - 1);
+                            const x = (this.x + col) * BLOCK_SIZE;
+                            const y = (this.y + row) * BLOCK_SIZE;
+                            this.drawBlock(x, y, this.material);
                         }
                     }
                 }
+            }
+
+            drawBlock(x, y, material) {
+                const size = BLOCK_SIZE - 2;
+                
+                // Base block
+                ctx.fillStyle = material.color;
+                ctx.fillRect(x + 1, y + 1, size, size);
+                
+                // Add pattern/texture
+                ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+                ctx.lineWidth = 1;
+                
+                switch(material.pattern) {
+                    case 'brick':
+                        // Brick pattern
+                        ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+                        ctx.beginPath();
+                        ctx.moveTo(x + 1, y + size/2);
+                        ctx.lineTo(x + size, y + size/2);
+                        ctx.stroke();
+                        ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                        ctx.fillRect(x + size/2, y + 1, 2, size);
+                        break;
+                    case 'window':
+                        // Window panes
+                        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                        ctx.fillRect(x + 5, y + 5, size/2 - 6, size/2 - 6);
+                        ctx.fillRect(x + size/2 + 2, y + 5, size/2 - 6, size/2 - 6);
+                        ctx.fillRect(x + 5, y + size/2 + 2, size/2 - 6, size/2 - 6);
+                        ctx.fillRect(x + size/2 + 2, y + size/2 + 2, size/2 - 6, size/2 - 6);
+                        ctx.strokeStyle = 'rgba(0,0,0,0.5)';
+                        ctx.strokeRect(x + 4, y + 4, size - 6, size - 6);
+                        break;
+                    case 'door':
+                        // Door panel
+                        ctx.fillStyle = 'rgba(101,67,33,0.8)';
+                        ctx.fillRect(x + 5, y + 5, size - 10, size - 10);
+                        ctx.fillStyle = '#FFD700';
+                        ctx.beginPath();
+                        ctx.arc(x + size - 12, y + size/2, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+                    case 'concrete':
+                        // Concrete texture
+                        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+                        for(let i = 0; i < 5; i++) {
+                            ctx.fillRect(x + Math.random() * size, y + Math.random() * size, 2, 2);
+                        }
+                        break;
+                    case 'wood':
+                        // Wood grain
+                        ctx.strokeStyle = 'rgba(101,67,33,0.3)';
+                        for(let i = 0; i < 3; i++) {
+                            ctx.beginPath();
+                            ctx.moveTo(x, y + (i + 1) * size/4);
+                            ctx.lineTo(x + size, y + (i + 1) * size/4);
+                            ctx.stroke();
+                        }
+                        break;
+                    case 'stone':
+                        // Stone texture
+                        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+                        ctx.strokeRect(x + 3, y + 3, size - 6, size - 6);
+                        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+                        ctx.fillRect(x + 8, y + 8, size - 16, size - 16);
+                        break;
+                    case 'roof':
+                        // Roof tiles
+                        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+                        for(let i = 0; i < 4; i++) {
+                            ctx.fillRect(x + (i * size/4), y + size - 8, size/4 - 2, 6);
+                        }
+                        break;
+                }
+                
+                // 3D effect
+                ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x + 1, y + 1, 3, 3);
+                ctx.strokeStyle = 'rgba(0,0,0,0.4)';
+                ctx.strokeRect(x + size - 2, y + size - 2, 3, 3);
             }
 
             moveDown() {
@@ -545,10 +440,16 @@
             }
 
             rotate() {
-                const rotated = this.shape[0].map((_, i) => this.shape.map(row => row[i]).reverse());
+                const rotated = this.shape[0].map((_, i) => 
+                    this.shape.map(row => row[i]).reverse()
+                );
                 const prevShape = this.shape;
                 this.shape = rotated;
                 if (this.collides()) this.shape = prevShape;
+            }
+
+            drop() {
+                while (this.moveDown()) {}
             }
 
             collides() {
@@ -557,7 +458,8 @@
                         if (this.shape[row][col]) {
                             const newX = this.x + col;
                             const newY = this.y + row;
-                            if (newX < 0 || newX >= COLS || newY >= ROWS || (newY >= 0 && board[newY][newX])) {
+                            if (newX < 0 || newX >= COLS || newY >= ROWS || 
+                                (newY >= 0 && board[newY][newX])) {
                                 return true;
                             }
                         }
@@ -572,54 +474,119 @@
                         if (this.shape[row][col]) {
                             if (this.y + row < 0) {
                                 gameActive = false;
-                                alert('Game Over! Final Score: ' + score);
+                                setTimeout(() => {
+                                    alert('🏆 Building Complete! Final Score: ' + score + '\nFloors Built: ' + floors);
+                                }, 100);
                                 return;
                             }
-                            board[this.y + row][this.x + col] = this.color;
+                            board[this.y + row][this.x + col] = this.material;
                         }
                     }
                 }
                 clearLines();
-                currentPiece = new Piece();
+                currentPiece = new BuildingBlock();
             }
         }
 
         function clearLines() {
             let linesCleared = 0;
             for (let row = ROWS - 1; row >= 0; row--) {
-                if (board[row].every(cell => cell !== 0)) {
+                if (board[row].every(cell => cell !== null)) {
                     board.splice(row, 1);
-                    board.unshift(Array(COLS).fill(0));
+                    board.unshift(Array(COLS).fill(null));
                     linesCleared++;
+                    floors++;
                     row++;
                 }
             }
             if (linesCleared > 0) {
-                score += linesCleared * 100;
+                score += linesCleared * 150;
                 document.getElementById('score').textContent = score;
+                document.getElementById('floors').textContent = floors;
+                
+                // Speed up slightly
+                dropInterval = Math.max(200, dropInterval - 10);
             }
         }
 
-        function drawBoard() {
-            ctx.fillStyle = '#000';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        function drawBackground() {
+            // Sky gradient
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.6);
+            skyGradient.addColorStop(0, '#87ceeb');
+            skyGradient.addColorStop(1, '#b0e0e6');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.6);
             
+            // Sun
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(canvas.width - 80, 80, 40, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Clouds
+            drawCloud(100, 80, 40);
+            drawCloud(300, 120, 35);
+            
+            // Ground
+            const groundY = canvas.height * 0.6;
+            const groundGradient = ctx.createLinearGradient(0, groundY, 0, canvas.height);
+            groundGradient.addColorStop(0, '#8b7355');
+            groundGradient.addColorStop(1, '#654321');
+            ctx.fillStyle = groundGradient;
+            ctx.fillRect(0, groundY, canvas.width, canvas.height * 0.4);
+            
+            // Grass on ground
+            ctx.fillStyle = '#228B22';
+            ctx.fillRect(0, groundY, canvas.width, 10);
+            
+            // Grid lines (very subtle)
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= COLS; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * BLOCK_SIZE, 0);
+                ctx.lineTo(i * BLOCK_SIZE, ROWS * BLOCK_SIZE);
+                ctx.stroke();
+            }
+            for (let i = 0; i <= ROWS; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * BLOCK_SIZE);
+                ctx.lineTo(COLS * BLOCK_SIZE, i * BLOCK_SIZE);
+                ctx.stroke();
+            }
+        }
+
+        function drawCloud(x, y, size) {
+            ctx.fillStyle = 'rgba(255,255,255,0.7)';
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+            ctx.arc(x + size * 0.7, y, size * 0.8, 0, Math.PI * 2);
+            ctx.arc(x + size * 1.4, y, size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawBoard() {
+            drawBackground();
+            
+            // Draw locked blocks
             for (let row = 0; row < ROWS; row++) {
                 for (let col = 0; col < COLS; col++) {
                     if (board[row][col]) {
-                        ctx.fillStyle = board[row][col];
-                        ctx.fillRect(col * BLOCK_SIZE, row * BLOCK_SIZE, BLOCK_SIZE - 1, BLOCK_SIZE - 1);
+                        const x = col * BLOCK_SIZE;
+                        const y = row * BLOCK_SIZE;
+                        currentPiece.drawBlock(x, y, board[row][col]);
                     }
                 }
             }
-
+            
+            // Draw current piece
             if (currentPiece) currentPiece.draw();
         }
 
         function gameStep() {
             if (!gameActive || gamePaused) return;
             if (currentPiece && !currentPiece.moveDown()) {
-                currentPiece = new Piece();
+                currentPiece = new BuildingBlock();
             }
             drawBoard();
         }
@@ -628,8 +595,9 @@
             if (!gameActive) {
                 gameActive = true;
                 gamePaused = false;
-                currentPiece = new Piece();
-                gameLoop = setInterval(gameStep, 500);
+                currentPiece = new BuildingBlock();
+                clearInterval(gameLoop);
+                gameLoop = setInterval(gameStep, dropInterval);
             }
         }
 
@@ -639,12 +607,15 @@
 
         function resetGame() {
             clearInterval(gameLoop);
-            board = Array(ROWS).fill().map(() => Array(COLS).fill(0));
+            board = Array(ROWS).fill().map(() => Array(COLS).fill(null));
             score = 0;
+            floors = 0;
             document.getElementById('score').textContent = score;
+            document.getElementById('floors').textContent = floors;
             gameActive = false;
             gamePaused = false;
             currentPiece = null;
+            dropInterval = 600;
             drawBoard();
         }
 
@@ -652,14 +623,30 @@
             if (!gameActive || gamePaused || !currentPiece) return;
             
             switch(e.key) {
-                case 'ArrowLeft': currentPiece.moveLeft(); break;
-                case 'ArrowRight': currentPiece.moveRight(); break;
-                case 'ArrowDown': currentPiece.moveDown(); break;
-                case 'ArrowUp': currentPiece.rotate(); break;
+                case 'ArrowLeft':
+                    currentPiece.moveLeft();
+                    break;
+                case 'ArrowRight':
+                    currentPiece.moveRight();
+                    break;
+                case 'ArrowDown':
+                    currentPiece.moveDown();
+                    score += 1;
+                    document.getElementById('score').textContent = score;
+                    break;
+                case 'ArrowUp':
+                    currentPiece.rotate();
+                    break;
+                case ' ':
+                    currentPiece.drop();
+                    score += 10;
+                    document.getElementById('score').textContent = score;
+                    break;
             }
             drawBoard();
         });
 
+        // Initialize
         drawBoard();
     </script>
 </body>
